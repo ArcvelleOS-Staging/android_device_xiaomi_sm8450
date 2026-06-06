@@ -33,29 +33,25 @@ class KeyHandler(
     }
 
     override fun handleKeyEvent(event: KeyEvent): KeyEvent? {
-        val deviceName = event.device?.name ?: return event
-
-        if (deviceName != "uinput-fpc"
-                && deviceName != "uinput-goodix") {
-            return event
-        }
-
-        return when (event.scanCode) {
-            KEYCODE_FP_DOUBLE_TAP_FPC,
-            KEYCODE_FP_DOUBLE_TAP_GOODIX -> {
-                fpDoubleTapHandler?.handleEvent(event).also {
-                    dlog("handled fp double tap event: $event")
-                }
+        return when {
+            isFpDoubleTap(event) -> {
+                fpDoubleTapHandler?.handleEvent(event)
+                dlog("handled fp double tap event: $event")
                 null
             }
             else -> event
         }
     }
 
+    private fun isFpDoubleTap(event: KeyEvent) =
+        FP_DOUBLE_TAP_SCANCODES[event.device?.name] == event.scanCode
+
     companion object {
         private const val TAG = "XiaomiKeyHandler"
-        private const val KEYCODE_FP_DOUBLE_TAP_FPC = 106
-        private const val KEYCODE_FP_DOUBLE_TAP_GOODIX = 306
+        private val FP_DOUBLE_TAP_SCANCODES = mapOf(
+            "uinput-fpc" to 106,
+            "uinput-goodix" to 306,
+        )
 
         fun dlog(msg: String) {
             if (Log.isLoggable(TAG, Log.DEBUG)) {
