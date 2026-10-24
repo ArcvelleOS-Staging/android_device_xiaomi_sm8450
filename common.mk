@@ -146,7 +146,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_SYSTEM_PROPERTIES += \
     debug.hwui.use_hint_manager=true \
     debug.sf.enable_adpf_cpu_hint=true \
-    debug.hwui.text.backend=2
+    debug.hwui.text.backend=2 \
+    debug.sf.disable_client_composition_cache=0
 
 PRODUCT_ODM_PROPERTIES += \
     debug.sf.enable_hwc_vds=0 \
