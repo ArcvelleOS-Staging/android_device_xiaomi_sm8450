@@ -1,0 +1,2 @@
+# QESD HAL
+add_hwservice(vendor_hal_qesdhal_default, vendor_hal_qesdhal_hwservice)
