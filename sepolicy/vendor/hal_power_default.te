@@ -1,1 +1,4 @@
 allow hal_power_default vendor_touchfeature_device:chr_file rw_file_perms;
+
+# KGSL devfreq uses vendor_sysfs_devfreq on SM8450.
+allow hal_power_default vendor_sysfs_devfreq:file write;
