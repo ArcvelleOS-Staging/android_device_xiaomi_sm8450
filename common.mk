@@ -147,7 +147,9 @@ PRODUCT_SYSTEM_PROPERTIES += \
     debug.hwui.use_hint_manager=true \
     debug.sf.enable_adpf_cpu_hint=true \
     debug.hwui.text.backend=2 \
-    debug.sf.disable_client_composition_cache=0
+    debug.sf.disable_client_composition_cache=0 \
+    ro.lmk.relaxed_available_memory=true \
+    ro.lmk.swap_compression_ratio=2
 
 PRODUCT_ODM_PROPERTIES += \
     debug.sf.enable_hwc_vds=0 \
