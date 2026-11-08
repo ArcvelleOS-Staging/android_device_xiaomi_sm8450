@@ -153,6 +153,11 @@ function configure_memory_parameters() {
 
 configure_memory_parameters
 
+# Stop post-fragmentation kswapd spikes
+if [ -f /proc/sys/vm/watermark_boost_factor ]; then
+	echo 0 > /proc/sys/vm/watermark_boost_factor
+fi
+
 if [ -f /sys/devices/soc0/chip_family ]; then
 	chipfamily=`cat /sys/devices/soc0/chip_family`
 fi
