@@ -4,4 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Placeholder for future
+# Clamp RT thread uclamp min to 12.5% (128/1024)
+if [ -f /proc/sys/kernel/sched_util_clamp_min_rt_default ]; then
+    echo 128 > /proc/sys/kernel/sched_util_clamp_min_rt_default
+fi
