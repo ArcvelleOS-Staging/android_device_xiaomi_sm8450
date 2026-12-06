@@ -75,6 +75,8 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('android.hardware.security.secureclock-V1-ndk_platform.so', 'android.hardware.security.secureclock-V1-ndk.so')
         .replace_needed('android.hardware.security.sharedsecret-V1-ndk_platform.so', 'android.hardware.security.sharedsecret-V1-ndk.so')
         .add_needed('android.hardware.security.rkp-V1-ndk.so'),
+    'vendor/bin/hw/vendor.dolby.media.c2@1.0-service': blob_fixup()
+        .sig_replace('00 21 80 52 cb 00 00 94', '00 24 80 52'),
     'vendor/etc/media_codecs_dolby_audio.xml': blob_fixup()
         .regex_replace(r'.*software-codec.*\n?', ''),
     'vendor/lib64/libcodec2_soft_ac4dec.so': blob_fixup()
