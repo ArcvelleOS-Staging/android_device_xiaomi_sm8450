@@ -9,6 +9,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
 import android.hardware.SensorManager
+import android.hardware.fingerprint.FingerprintManager
 import android.os.UserHandle
 import android.provider.Settings
 import android.util.Log
@@ -69,7 +70,7 @@ object GestureUtils {
     }
 
     fun isFpDoubleTapAvailable(context: Context) =
-        context.resources.getBoolean(com.android.internal.R.bool.config_is_powerbutton_fps)
+        context.getSystemService(FingerprintManager::class.java)?.isPowerbuttonFps == true
 
     fun isFpDoubleTapEnabled(context: Context) =
         Settings.System.getIntForUser(
