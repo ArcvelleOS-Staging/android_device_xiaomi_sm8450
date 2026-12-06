@@ -17,6 +17,7 @@
 package co.aospa.keyhandler
 
 import android.content.Context
+import android.hardware.fingerprint.FingerprintManager
 import android.view.KeyEvent
 import android.util.Log
 
@@ -26,9 +27,10 @@ class KeyHandler(
     private val context: Context
 ) : DeviceKeyHandler {
 
-    private val hasSideFps = context.resources.getBoolean(
-            com.android.internal.R.bool.config_is_powerbutton_fps)
-    private val fpDoubleTapHandler = if (hasSideFps) FpDoubleTapHandler(context) else null
+    private val fpDoubleTapHandler by lazy {
+        if (context.getSystemService(FingerprintManager::class.java)?.isPowerbuttonFps == true)
+            FpDoubleTapHandler(context) else null
+    }
 
     override fun handleKeyEvent(event: KeyEvent): KeyEvent? {
         val deviceName = event.device?.name ?: return event
