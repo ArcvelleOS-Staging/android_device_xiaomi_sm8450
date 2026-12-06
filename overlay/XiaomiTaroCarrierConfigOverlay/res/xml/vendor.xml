@@ -204,6 +204,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="allow_ut_when_wifi_on_bool" value="true" />
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false"/>
+        <boolean name="supports_video_back_tone_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="204" mnc="16">
@@ -355,6 +356,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="carrier_wfc_ims_available_bool" value="true" />
         <boolean name="editable_wfc_mode_bool" value="false" />
         <int name="carrier_default_wfc_ims_mode_int" value="2" />
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
     </carrier_config>
 
     <carrier_config mcc="222" mnc="10">
@@ -614,6 +616,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="editable_wfc_mode_bool" value="true" />
         <int name="carrier_default_wfc_ims_mode_int" value="1" />
         <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="rtt_supported_bool" value="true" />
+        <int name="default_rtt_mode_int" value="1" />
+        <boolean name="rtt_upgrade_supported_bool" value="true" />
+        <boolean name="rtt_downgrade_supported_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="240" mnc="02">
@@ -635,6 +641,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="editable_wfc_mode_bool" value="true" />
         <int name="carrier_default_wfc_ims_mode_int" value="1" />
         <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="rtt_supported_bool" value="true" />
+        <int name="default_rtt_mode_int" value="1" />
+        <boolean name="rtt_upgrade_supported_bool" value="true" />
+        <boolean name="rtt_downgrade_supported_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="242" mnc="05">
@@ -643,6 +653,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="editable_wfc_mode_bool" value="true" />
         <int name="carrier_default_wfc_ims_mode_int" value="1" />
         <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="rtt_supported_bool" value="true" />
+        <int name="default_rtt_mode_int" value="1" />
+        <boolean name="rtt_upgrade_supported_bool" value="true" />
+        <boolean name="rtt_downgrade_supported_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="242" mnc="12">
@@ -676,10 +690,18 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="editable_wfc_mode_bool" value="true" />
         <int name="carrier_default_wfc_ims_mode_int" value="1" />
         <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="rtt_supported_bool" value="true" />
+        <int name="default_rtt_mode_int" value="1" />
+        <boolean name="rtt_upgrade_supported_bool" value="true" />
+        <boolean name="rtt_downgrade_supported_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="246" mnc="01">
         <boolean name="carrier_volte_available_bool" value="true" />
+        <boolean name="rtt_supported_bool" value="true" />
+        <int name="default_rtt_mode_int" value="1" />
+        <boolean name="rtt_upgrade_supported_bool" value="true" />
+        <boolean name="rtt_downgrade_supported_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="246" mnc="81">
@@ -699,6 +721,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="editable_wfc_mode_bool" value="true" />
         <int name="carrier_default_wfc_ims_mode_int" value="1" />
         <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <boolean name="rtt_supported_bool" value="true" />
+        <int name="default_rtt_mode_int" value="1" />
+        <boolean name="rtt_upgrade_supported_bool" value="true" />
+        <boolean name="rtt_downgrade_supported_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="250" mnc="02">
@@ -1584,6 +1610,12 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="config_update_service_status" value="false"/>
         <boolean name="carrier_supports_multianchor_conference" value="true"/>
     </carrier_config>
+    <carrier_config mcc="420" mnc="01">
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
+    </carrier_config>
+    <carrier_config mcc="420" mnc="04">
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
+    </carrier_config>
 
     <carrier_config mcc="440" mnc="10">
         <boolean name="carrier_volte_available_bool" value="true" />
@@ -1602,6 +1634,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="carrier_volte_available_bool" value="true" />
         <boolean name="carrier_vt_available_bool" value="true" />
         <boolean name="carrier_allow_deflect_ims_call_bool" value="true" />
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
     </carrier_config>
 
     <carrier_config mcc="440" mnc="51">
@@ -1630,6 +1663,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="config_carrier_cs_retry_available" value="true" />
         <boolean name="carrier_allow_turnoff_ims_bool" value="false"/>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
+        <boolean name="allow_video_call_in_low_battery_bool" value="false" />
     </carrier_config>
 
     <carrier_config mcc="450" mnc="03">
@@ -1639,6 +1673,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="support_add_conference_participants_bool" value="true" />
         <boolean name="carrier_allow_turnoff_ims_bool" value="false"/>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
+        <boolean name="allow_video_call_in_low_battery_bool" value="false" />
     </carrier_config>
 
     <carrier_config mcc="450" mnc="05">
@@ -1648,6 +1683,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="support_add_conference_participants_bool" value="true" />
         <boolean name="carrier_allow_turnoff_ims_bool" value="false"/>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
+        <boolean name="allow_video_call_in_low_battery_bool" value="false" />
     </carrier_config>
 
     <carrier_config mcc="450" mnc="06">
@@ -1657,6 +1693,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="support_add_conference_participants_bool" value="true" />
         <boolean name="carrier_allow_turnoff_ims_bool" value="false"/>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
+        <boolean name="allow_video_call_in_low_battery_bool" value="false" />
     </carrier_config>
 
     <carrier_config mcc="450" mnc="08">
@@ -1665,6 +1702,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="config_carrier_cs_retry_available" value="true" />
         <boolean name="carrier_allow_turnoff_ims_bool" value="false"/>
         <boolean name="allow_hold_call_during_emergency_bool" value="false" />
+        <boolean name="allow_video_call_in_low_battery_bool" value="false" />
     </carrier_config>
 
     <carrier_config mcc="454" mnc="00">
@@ -1685,6 +1723,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="carrier_vt_available_bool" value="true" />
         <boolean name="carrier_wfc_ims_available_bool" value="true" />
         <boolean name="check_mobile_data_for_cf" value="true" />
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
     </carrier_config>
 
     <carrier_config mcc="454" mnc="12">
@@ -1824,6 +1863,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false"/>
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
+        <boolean name="supports_unidirectional_video_service_bool" value="true" />
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="01">
@@ -1876,6 +1919,8 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <int name="carrier_default_wfc_ims_mode_int" value="1" />
         <boolean name="allow_ut_when_wifi_on_bool" value="true" />
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="02">
@@ -1955,6 +2000,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false"/>
         <boolean name="always_send_plmn_name_bool" value="true"/>
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
+        <boolean name="supports_unidirectional_video_service_bool" value="true" />
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="03">
@@ -2007,6 +2056,8 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false"/>
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="04">
@@ -2078,6 +2129,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="carrier_glasses_free_3D_video_supported_bool" value="true"/>
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false"/>
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
+        <boolean name="supports_unidirectional_video_service_bool" value="true" />
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="05">
@@ -2109,6 +2164,8 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false"/>
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="06">
@@ -2154,6 +2211,8 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <int name="carrier_default_wfc_ims_mode_int" value="1" />
         <boolean name="allow_ut_when_wifi_on_bool" value="true" />
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="07">
@@ -2232,6 +2291,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false"/>
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
+        <boolean name="supports_unidirectional_video_service_bool" value="true" />
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="08">
@@ -2309,6 +2372,9 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false"/>
         <boolean name="always_send_plmn_name_bool" value="true"/>
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
+        <boolean name="supports_unidirectional_video_service_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="09">
@@ -2356,6 +2422,8 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <int name="carrier_default_wfc_ims_mode_int" value="1" />
         <boolean name="allow_ut_when_wifi_on_bool" value="true" />
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="10">
@@ -2418,6 +2486,8 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false"/>
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="12">
@@ -2458,6 +2528,8 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false"/>
         <boolean name="always_send_plmn_name_bool" value="true" />
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="13">
@@ -2537,6 +2609,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
         <boolean name="vonr_setting_visibility_bool" value="false"/>
         <boolean name="always_send_plmn_name_bool" value="true"/>
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
+        <boolean name="supports_unidirectional_video_service_bool" value="true" />
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
     </carrier_config>
 
     <carrier_config mcc="460" mnc="15">
@@ -2600,6 +2676,9 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="vonr_enabled_bool" value="true"/>
         <boolean name="vonr_setting_visibility_bool" value="false"/>
         <boolean name="hide_enhanced_4g_lte_bool" value="true" />
+        <boolean name="supports_video_back_tone_bool" value="true" />
+        <boolean name="supports_customized_ringing_signal_bool" value="true" />
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
     </carrier_config>
 
     <carrier_config mcc="310" mnc="00">
@@ -2796,6 +2875,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="carrier_allow_turnoff_ims_bool" value="false"/>
         <boolean name="require_apn_filtering_with_radio_capability_bool" value="true"/>
         <boolean name="editable_enhanced_4g_lte_bool" value="false" />
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
     </carrier_config>
 
     <carrier_config mcc="310" mnc="560">
@@ -2864,6 +2944,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="carrier_b2c_enriched_calling_supported_bool" value="true"/>
         <int name="default_rtt_mode_int" value="1" />
         <boolean name="ignore_rtt_mode_setting_bool" value="true" />
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
     </carrier_config>
 
     <carrier_config mcc="310" mnc="160">
@@ -3235,6 +3316,9 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
             <item value="69"/>
         </int-array>
     </carrier_config>
+    <carrier_config mcc="505" mnc="02">
+        <boolean name="config_support_set_all_call_barring_over_ims" value="false" />
+    </carrier_config>
 
     <carrier_config mcc="602" mnc="01">
         <boolean name="fallback_sms_not_allowed_in_roaming" value="true" />
@@ -3567,6 +3651,19 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
     </carrier_config>
     <carrier_config mcc="525" mnc="10">
         <boolean name="call_forwarding_visibility_bool" value="false" />
+        <boolean name="carrier_volte_available_bool" value="true" />
+        <boolean name="editable_enhanced_4g_lte_bool" value="true" />
+        <boolean name="enhanced_4g_lte_on_by_default_bool" value="true" />
+        <boolean name="carrier_vt_available_bool" value="true" />
+        <boolean name="carrier_wfc_ims_available_bool" value="true" />
+        <boolean name="carrier_default_wfc_ims_enabled_bool" value="true" />
+        <boolean name="editable_wfc_mode_bool" value="false" />
+        <int name="carrier_default_wfc_ims_mode_int" value="10" />
+        <boolean name="carrier_default_wfc_ims_roaming_enabled_bool" value="true" />
+        <boolean name="editable_wfc_roaming_mode_bool" value="false" />
+        <int name="carrier_default_wfc_ims_roaming_mode_int" value="10" />
+        <boolean name="carrier_wfc_supports_wifi_only_bool" value="false" />
+        <boolean name="carrier_wfc_supports_ims_preferred_bool" value="true" />
     </carrier_config>
     <carrier_config cid="1" name="T-Mobile - US">
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
@@ -3623,6 +3720,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="enableWapPushSI" value="true" />
         <string name="default_vm_number_string">3311</string>
         <int name="wfc_spn_format_idx_int" value="2" />
+        <boolean name="nt_hide_5g_standalone_bool" value="true" />
     </carrier_config>
     <carrier_config gid1="01" mcc="262" mnc="98" name="Telekom Deutschland (DE)">
         <boolean name="editable_wfc_mode_bool" value="false" />
@@ -4816,6 +4914,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <string-array name="nt_mvno_string_array" num="1">
             <item value="Mobile Vikings" />
         </string-array>
+        <string name="carrier_name_string">Proximus</string>
     </carrier_config>
     <carrier_config cid="1366" name="Orange">
         <boolean name="vvm_prefetch_bool" value="true" />
@@ -5323,6 +5422,10 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="nt_carrier_default_sa_enabled_bool" value="true" />
         <boolean name="carrier_default_wfc_ims_enabled_bool" value="true" />
         <boolean name="additional_settings_caller_id_visibility_bool" value="false" />
+        <string name="carrier_name_string">MY CELCOM</string>
+        <string-array name="nt_mvno_string_array" num="1">
+            <item value="redONE" />
+        </string-array>
     </carrier_config>
     <carrier_config cid="1656" name="Jazz">
         <boolean name="carrier_allow_transfer_ims_call_bool" value="false" />
@@ -5760,6 +5863,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="nt_carrier_default_sa_enabled_bool" value="true" />
         <int name="carrier_default_wfc_ims_mode_int" value="1" />
         <int name="carrier_default_wfc_ims_roaming_mode_int" value="1" />
+        <string name="carrier_name_string">TRUE-H</string>
     </carrier_config>
     <carrier_config cid="1999" name="VIVACOM">
         <boolean name="carrier_vt_available_bool" value="false" />
@@ -6301,6 +6405,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         <boolean name="hide_ims_apn_bool" value="true" />
         <int name="carrier_default_wfc_ims_mode_int" value="10" />
         <int name="carrier_default_wfc_ims_roaming_mode_int" value="10" />
+        <boolean name="nt_hide_5g_standalone_bool" value="true" />
     </carrier_config>
     <carrier_config cid="2397" name="Vodafone">
         <boolean name="enableMMSDeliveryReports" value="true" />
