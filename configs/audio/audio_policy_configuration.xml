@@ -466,6 +466,38 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             </routes>
         </module>
 
+        <!-- Classic dual A2DP uses software PCM. Keep LHDC on the primary HAL. -->
+        <module name="bluetooth_qti" halVersion="2.0">
+            <mixPorts>
+                <mixPort name="a2dp output" role="source"/>
+            </mixPorts>
+            <devicePorts>
+                <devicePort tagName="BT A2DP Out" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP" role="sink" encodedFormats="AUDIO_FORMAT_PCM_16_BIT">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                            samplingRates="44100 48000 96000"
+                            channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </devicePort>
+                <devicePort tagName="BT A2DP Headphones" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_HEADPHONES" role="sink" encodedFormats="AUDIO_FORMAT_PCM_16_BIT">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                            samplingRates="44100 48000 96000"
+                            channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </devicePort>
+                <devicePort tagName="BT A2DP Speaker" type="AUDIO_DEVICE_OUT_BLUETOOTH_A2DP_SPEAKER" role="sink" encodedFormats="AUDIO_FORMAT_PCM_16_BIT">
+                    <profile name="" format="AUDIO_FORMAT_PCM_16_BIT"
+                            samplingRates="44100 48000 96000"
+                            channelMasks="AUDIO_CHANNEL_OUT_STEREO"/>
+                </devicePort>
+            </devicePorts>
+            <routes>
+                <route type="mix" sink="BT A2DP Out"
+                        sources="a2dp output"/>
+                <route type="mix" sink="BT A2DP Headphones"
+                        sources="a2dp output"/>
+                <route type="mix" sink="BT A2DP Speaker"
+                        sources="a2dp output"/>
+            </routes>
+        </module>
+
         <!-- Remote Submix Audio HAL -->
         <xi:include href="/vendor/etc/r_submix_audio_policy_configuration.xml"/>
 
