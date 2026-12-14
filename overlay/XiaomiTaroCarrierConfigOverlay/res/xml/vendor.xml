@@ -44,6 +44,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.-->
         </carrier_config>-->
 
     <carrier_config>
+        <boolean name="show_ims_registration_status_bool" value="true" />
         <boolean name="apn_expand_bool" value="true" />
         <!-- AOSPA Edit: Disable World Mode to clean up network modes -->
         <boolean name="world_phone_bool" value="false" />
