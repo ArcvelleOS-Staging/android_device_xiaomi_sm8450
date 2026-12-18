@@ -61,4 +61,12 @@
      <!-- Common -->
      <string name="unknown">Unknown</string>
 
+    <!-- Bypass charging -->
+    <string name="bypass_charging">Bypass charging</string>
+    <string name="bypass_summary">Pause battery charging while plugged in. This feature is experimental. Use at your own risk.</string>
+    <string name="bypass_caution">Bypass charging is experimental. Use at your own risk.</string>
+    <string name="bypass_experimental">Experimental</string>
+    <string name="bypass_connect">Connect an active USB charger</string>
+    <string name="bypass_unavailable">Charging status unavailable</string>
+    <string name="bypass_failed">Could not confirm the charging change</string>
 </resources>
