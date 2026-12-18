@@ -15,6 +15,10 @@ on early-boot
     write /sys/kernel/cnss/recovery 1
 
 on boot
+    # Bypass charging
+    chown root system /sys/class/qcom-battery/smart_chg
+    chmod 0660 /sys/class/qcom-battery/smart_chg
+
     # Thermal
     chown system system /sys/class/thermal/thermal_message/sconfig
     chown system system /sys/class/thermal/thermal_message/charger_temp
