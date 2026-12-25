@@ -1,5 +1,6 @@
 # Xiaomi Parts
 allow system_app vendor_sysfs_battery_smart_chg:file { getattr open read write };
+allow system_app vendor_sysfs_battery_sport_mode:file { getattr open read write };
 allow system_app sysfs_thermal:file rw_file_perms;
 allow system_app nfc_service:service_manager find;
 allow system_app vendor_sysfs_graphics:dir r_dir_perms;
