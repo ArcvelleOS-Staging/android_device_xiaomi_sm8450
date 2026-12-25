@@ -61,6 +61,14 @@
      <!-- Common -->
      <string name="unknown">Unknown</string>
 
+    <!-- Charging controls -->
+    <string name="charge_speed">Request faster charging</string>
+    <string name="charge_speed_hint">Use the firmware boost setting with a compatible wired charger. Speed depends on temperature and battery level.</string>
+    <string name="charge_speed_active">Firmware boost is on. Turn it off before using bypass.</string>
+    <string name="charge_speed_locked">Unavailable while bypass or another charging mode is active.</string>
+    <string name="charge_speed_failed">The phone could not confirm this charging mode.</string>
+    <string name="bypass_disable_boost">Turn off faster charging to use bypass.</string>
+
     <!-- Bypass charging -->
     <string name="bypass_charging">Bypass charging</string>
     <string name="bypass_summary">Pause battery charging while plugged in. This feature is experimental. Use at your own risk.</string>

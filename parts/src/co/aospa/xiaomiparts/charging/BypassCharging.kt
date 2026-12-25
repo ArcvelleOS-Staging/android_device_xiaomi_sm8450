@@ -28,8 +28,7 @@ import java.util.concurrent.Executors
 class XiaomiParts : Application() {
     override fun onCreate() {
         super.onCreate()
-        if (UserHandle.myUserId() == UserHandle.USER_SYSTEM &&
-            (Build.DEVICE == "marble" || Build.DEVICE == "marblein")) {
+        if (BypassCharging.availableOnDevice) {
             BypassCharging.start(this)
         }
     }
@@ -51,6 +50,9 @@ internal object BypassCharging {
     private const val TAG = "BypassCharging"
     private const val STATUS = "org.yasvara.pentas.action.BYPASS_STATUS"
     private val node = File("/sys/class/qcom-battery/smart_chg")
+    val availableOnDevice = UserHandle.myUserId() == UserHandle.USER_SYSTEM &&
+        (Build.DEVICE == "marble" || Build.DEVICE == "marblein")
+    private val sport = File("/sys/class/qcom-battery/sport_mode")
     private val usb = File("/sys/class/power_supply/usb/online")
     private val suspended = File("/sys/class/qcom-battery/input_suspend")
     private val worker = Executors.newSingleThreadExecutor()
@@ -58,9 +60,30 @@ internal object BypassCharging {
     private val listeners = mutableSetOf<(State) -> Unit>()
     private lateinit var app: Context
     private var current = State.UNAVAILABLE
+    var speed = ChargeSpeed.Status.UNAVAILABLE
+        private set
+
+    private fun online() = readInt(usb) == 1 && readInt(suspended) == 0
+
+    private val speedControl = ChargeSpeed(
+        read = { readInt(node) },
+        online = ::online,
+        standardProfile = { readInt(sport) == 0 },
+        write = { command ->
+            try {
+                node.writeText(command.toString())
+                true
+            } catch (e: IOException) {
+                Log.w(TAG, "Could not confirm charge speed request", e)
+                false
+            }
+        },
+        waitForFirmware = SystemClock::sleep,
+    )
+
     private val charge = SmartCharge(
         read = { readInt(node) },
-        canEnable = { readInt(usb) == 1 && readInt(suspended) == 0 },
+        canEnable = ::online,
         write = { command ->
             // The tile and game overlay can be used without visiting Settings.
             if (command == 3) main.post {
@@ -102,6 +125,8 @@ internal object BypassCharging {
             addAction(Intent.ACTION_LOCKED_BOOT_COMPLETED)
         }, Context.RECEIVER_NOT_EXPORTED)
         refresh()
+        // A boot-time probe may precede init fixing ownership on the class attribute.
+        main.postDelayed({ refresh() }, 5000L)
     }
 
     fun observe(listener: (State) -> Unit) {
@@ -118,10 +143,15 @@ internal object BypassCharging {
 
     fun setEnabled(enable: Boolean) = update(enable, false)
 
-    private fun update(enable: Boolean?, release: Boolean) {
+    fun setBoost(enabled: Boolean) = update(null, false, enabled)
+
+    private fun update(enable: Boolean?, release: Boolean, boost: Boolean? = null) {
         if (!::app.isInitialized) return
         worker.execute {
-            val supported = node.canRead() && node.canWrite()
+            val readable = node.canRead()
+            val writable = node.canWrite()
+            val supported = readable && writable
+            if (!supported) Log.w(TAG, "smart_chg readable=$readable writable=$writable")
             val mode = if (supported) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                 else PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
             for (type in listOf(BypassTile::class.java, BypassReceiver::class.java)) {
@@ -135,13 +165,25 @@ internal object BypassCharging {
                 // Remember only that we need to resume on disconnect or process restart.
                 prefs.edit().putBoolean("owned", it).commit()
             }
+            val pending = prefs.getBoolean("owned", false)
+            val status = if (supported) speedControl.update(boost, pending)
+                else ChargeSpeed.Status.UNAVAILABLE
+            val finalState = if (boost != null && supported) charge.state() else result
+            if (supported && finalState == State.UNAVAILABLE) {
+                Log.i(TAG, "Bypass unavailable, charge mode=$status")
+            }
             main.post {
-                current = result
-                listeners.toList().forEach { it(result) }
-                app.sendBroadcast(Intent(STATUS).setPackage("org.yasvara.pentas").apply {
+                speed = status
+                current = finalState
+                if (boost != null && status != (if (boost) ChargeSpeed.Status.BOOST
+                        else ChargeSpeed.Status.STANDARD)) {
+                    Toast.makeText(app, R.string.charge_speed_failed, Toast.LENGTH_SHORT).show()
+                }
+                listeners.toList().forEach { it(finalState) }
+                app.sendBroadcastAsUser(Intent(STATUS).setPackage("org.yasvara.pentas").apply {
                     addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY)
-                    if (result != State.UNAVAILABLE) putExtra("enabled", result == State.ON)
-                })
+                    if (finalState != State.UNAVAILABLE) putExtra("enabled", finalState == State.ON)
+                }, UserHandle.SYSTEM)
                 if (enable != null && (result == State.UNAVAILABLE || (result == State.ON) != enable)) {
                     val msg = if (result == State.UNPLUGGED) R.string.bypass_connect else R.string.bypass_failed
                     Toast.makeText(app, msg, Toast.LENGTH_SHORT).show()

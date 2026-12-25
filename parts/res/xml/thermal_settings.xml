@@ -24,4 +24,9 @@
         android:title="@string/bypass_charging"
         android:persistent="false" />
 
+    <co.aospa.xiaomiparts.charging.ChargeSpeedPreference
+        android:key="charge_speed"
+        android:title="@string/charge_speed"
+        android:persistent="false" />
+
 </PreferenceScreen>
