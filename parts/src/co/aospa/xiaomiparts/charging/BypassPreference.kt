@@ -11,14 +11,19 @@ import co.aospa.xiaomiparts.charging.SmartCharge.State
 
 class BypassPreference(context: Context, attrs: AttributeSet) : SwitchPreferenceCompat(context, attrs) {
     private val listener: (State) -> Unit = { state ->
-        isVisible = state != State.UNAVAILABLE
+        isVisible = BypassCharging.availableOnDevice
         isEnabled = state == State.ON || state == State.OFF
         isChecked = state == State.ON
-        setSummary(if (state == State.UNPLUGGED) R.string.bypass_connect else R.string.bypass_summary)
+        setSummary(when (state) {
+            State.UNPLUGGED -> R.string.bypass_connect
+            State.UNAVAILABLE -> R.string.bypass_unavailable
+            else -> R.string.bypass_summary
+        })
     }
 
     init {
-        isVisible = false
+        isVisible = BypassCharging.availableOnDevice
+        isEnabled = false
         setOnPreferenceChangeListener { _, enabled ->
             BypassCharging.setEnabled(enabled as Boolean)
             false // Only change the switch after the firmware confirms it.

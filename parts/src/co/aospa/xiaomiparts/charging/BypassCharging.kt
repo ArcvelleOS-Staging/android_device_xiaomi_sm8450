@@ -28,8 +28,7 @@ import java.util.concurrent.Executors
 class XiaomiParts : Application() {
     override fun onCreate() {
         super.onCreate()
-        if (UserHandle.myUserId() == UserHandle.USER_SYSTEM &&
-            (Build.DEVICE == "marble" || Build.DEVICE == "marblein")) {
+        if (BypassCharging.availableOnDevice) {
             BypassCharging.start(this)
         }
     }
@@ -51,6 +50,8 @@ internal object BypassCharging {
     private const val TAG = "BypassCharging"
     private const val STATUS = "org.yasvara.pentas.action.BYPASS_STATUS"
     private val node = File("/sys/class/qcom-battery/smart_chg")
+    val availableOnDevice = UserHandle.myUserId() == UserHandle.USER_SYSTEM &&
+        (Build.DEVICE == "marble" || Build.DEVICE == "marblein")
     private val usb = File("/sys/class/power_supply/usb/online")
     private val suspended = File("/sys/class/qcom-battery/input_suspend")
     private val worker = Executors.newSingleThreadExecutor()
@@ -102,6 +103,8 @@ internal object BypassCharging {
             addAction(Intent.ACTION_LOCKED_BOOT_COMPLETED)
         }, Context.RECEIVER_NOT_EXPORTED)
         refresh()
+        // A boot-time probe may precede init fixing ownership on the class attribute.
+        main.postDelayed({ refresh() }, 5000L)
     }
 
     fun observe(listener: (State) -> Unit) {
@@ -121,7 +124,10 @@ internal object BypassCharging {
     private fun update(enable: Boolean?, release: Boolean) {
         if (!::app.isInitialized) return
         worker.execute {
-            val supported = node.canRead() && node.canWrite()
+            val readable = node.canRead()
+            val writable = node.canWrite()
+            val supported = readable && writable
+            if (!supported) Log.w(TAG, "smart_chg readable=$readable writable=$writable")
             val mode = if (supported) PackageManager.COMPONENT_ENABLED_STATE_ENABLED
                 else PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
             for (type in listOf(BypassTile::class.java, BypassReceiver::class.java)) {
@@ -138,10 +144,10 @@ internal object BypassCharging {
             main.post {
                 current = result
                 listeners.toList().forEach { it(result) }
-                app.sendBroadcast(Intent(STATUS).setPackage("org.yasvara.pentas").apply {
+                app.sendBroadcastAsUser(Intent(STATUS).setPackage("org.yasvara.pentas").apply {
                     addFlags(Intent.FLAG_RECEIVER_REGISTERED_ONLY)
                     if (result != State.UNAVAILABLE) putExtra("enabled", result == State.ON)
-                })
+                }, UserHandle.SYSTEM)
                 if (enable != null && (result == State.UNAVAILABLE || (result == State.ON) != enable)) {
                     val msg = if (result == State.UNPLUGGED) R.string.bypass_connect else R.string.bypass_failed
                     Toast.makeText(app, msg, Toast.LENGTH_SHORT).show()
