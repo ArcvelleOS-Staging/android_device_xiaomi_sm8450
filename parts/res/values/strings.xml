@@ -61,4 +61,21 @@
      <!-- Common -->
      <string name="unknown">Unknown</string>
 
+    <!-- Bypass charging -->
+    <string name="bypass_charging">Bypass charging</string>
+    <string name="bypass_summary">Pause battery charging while plugged in</string>
+    <string name="bypass_intro_title">Play while plugged in</string>
+    <string name="bypass_intro">Use power from your charger while battery charging is paused. Heavy use may still drain the battery.</string>
+    <string name="bypass_note">Experimental. Disconnect the charger or turn off bypass to resume charging.</string>
+    <string name="bypass_running">Bypass is on</string>
+    <string name="charging_switching">Switching…</string>
+    <string name="bypass_tile_active">Charging paused</string>
+    <string name="bypass_tile_unplugged">Plug in to use</string>
+    <string name="bypass_switch">Use bypass charging</string>
+    <string name="bypass_active">Battery charging is paused</string>
+    <string name="bypass_caution">Bypass charging is experimental. Use at your own risk.</string>
+    <string name="bypass_experimental">Experimental</string>
+    <string name="bypass_connect">Connect an active USB charger</string>
+    <string name="bypass_unavailable">Charging status unavailable</string>
+    <string name="bypass_failed">Could not confirm the charging change</string>
 </resources>
