@@ -61,4 +61,16 @@
      <!-- Common -->
      <string name="unknown">Unknown</string>
 
+    <!-- Bypass charging -->
+    <string name="bypass_charging">Bypass charging</string>
+    <string name="bypass_summary">Pause battery charging while plugged in</string>
+    <string name="bypass_intro_title">Play while plugged in</string>
+    <string name="bypass_intro">Ask the charger to power your phone while battery charging is paused. Your battery level may still drop during heavy use. This feature is experimental.</string>
+    <string name="bypass_switch">Use bypass charging</string>
+    <string name="bypass_active">Battery charging is paused</string>
+    <string name="bypass_caution">Bypass charging is experimental. Use at your own risk.</string>
+    <string name="bypass_experimental">Experimental</string>
+    <string name="bypass_connect">Connect an active USB charger</string>
+    <string name="bypass_unavailable">Charging status unavailable</string>
+    <string name="bypass_failed">Could not confirm the charging change</string>
 </resources>

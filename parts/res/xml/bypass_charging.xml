@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/bypass_charging">
+
+    <co.aospa.xiaomiparts.ui.PartsIntroPreference
+        android:key="bypass_intro"
+        android:title="@string/bypass_intro_title"
+        android:summary="@string/bypass_intro"
+        android:icon="@drawable/ic_bypass_charging" />
+
+    <co.aospa.xiaomiparts.charging.BypassPreference
+        android:key="bypass_charging"
+        android:title="@string/bypass_switch"
+        android:persistent="false" />
+
+</PreferenceScreen>
