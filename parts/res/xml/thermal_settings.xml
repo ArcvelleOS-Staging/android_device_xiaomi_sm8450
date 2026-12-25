@@ -19,4 +19,9 @@
         android:title="@string/thermal_enable"
         android:summary="@string/thermal_summary" />
 
+    <co.aospa.xiaomiparts.charging.BypassPreference
+        android:key="bypass_charging"
+        android:title="@string/bypass_charging"
+        android:persistent="false" />
+
 </PreferenceScreen>

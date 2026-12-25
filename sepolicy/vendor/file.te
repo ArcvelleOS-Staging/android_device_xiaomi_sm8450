@@ -1,6 +1,9 @@
 # Audio
 type audio_socket, file_type;
 
+# Battery
+type vendor_sysfs_battery_smart_chg, sysfs_type, fs_type;
+
 # Camera
 type camera_persist_file, file_type, vendor_persist_type;
 type public_adsprpcd_file, file_type;
