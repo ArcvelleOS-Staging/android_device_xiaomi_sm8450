@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/charging_mode">
+
+    <co.aospa.xiaomiparts.ui.PartsIntroPreference
+        android:key="charger_status"
+        android:icon="@drawable/ic_wired_mode"
+        android:selectable="false"
+        android:title="@string/charging_status"
+        android:summary="@string/charging_unavailable" />
+
+    <PreferenceCategory android:title="@string/charging_choose_speed">
+        <com.android.settingslib.widget.SelectorWithWidgetPreference
+            android:key="STANDARD"
+            android:persistent="false"
+            android:enabled="false"
+            android:title="@string/charging_standard"
+            android:summary="@string/charging_standard_summary" />
+
+        <com.android.settingslib.widget.SelectorWithWidgetPreference
+            android:key="FAST"
+            android:persistent="false"
+            android:enabled="false"
+            android:title="@string/charging_fast"
+            android:summary="@string/charging_fast_summary" />
+
+        <com.android.settingslib.widget.SelectorWithWidgetPreference
+            android:key="TURBO"
+            android:persistent="false"
+            android:enabled="false"
+            android:title="@string/charging_turbo"
+            android:summary="@string/charging_turbo_summary" />
+    </PreferenceCategory>
+
+    <Preference
+        android:key="wired_input"
+        android:iconSpaceReserved="false"
+        android:selectable="false"
+        android:title="@string/wired_diagnostics" />
+
+</PreferenceScreen>

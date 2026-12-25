@@ -61,19 +61,52 @@
      <!-- Common -->
      <string name="unknown">Unknown</string>
 
+    <!-- Wired charging modes -->
+    <string name="charging_mode">Wired charging mode</string>
+    <string name="charging_mode_summary">Standard, Fast or Turbo</string>
+    <string name="charging_standard">Standard</string>
+    <string name="charging_standard_summary">Let the phone manage charging without extra boost.</string>
+    <string name="charging_fast">Fast</string>
+    <string name="charging_fast_summary">Request faster charging on a compatible adapter.</string>
+    <string name="charging_turbo">Turbo</string>
+    <string name="charging_turbo_summary">Request the highest supported speed with the original charger and cable.</string>
+    <string name="charging_status">Charger status</string>
+    <string name="wired_diagnostics">USB input</string>
+    <string name="wired_normal">Normal (0)</string>
+    <string name="wired_fast">Fast (1)</string>
+    <string name="wired_flash">Flash (2)</string>
+    <string name="wired_turbo">Turbo PPS (3)</string>
+    <string name="wired_super">Super PPS (4)</string>
+    <string name="wired_unknown">Unknown</string>
+    <string name="wired_capability">Driver maximum %1$d W (not live power)</string>
+    <string name="wired_no_capability">Driver maximum unavailable</string>
+    <string name="wired_power">Estimated USB input %1$.1f W</string>
+    <string name="wired_no_power">USB input reading unavailable</string>
+    <string name="wired_reading">Charger class %1$s\n%2$s\n%3$s</string>
+    <string name="charging_unavailable">Charging controls are unavailable. Reconnect the charger to check again.</string>
+    <string name="charging_unplugged">Connect a wired charger and make sure charging is active.</string>
+    <string name="charging_busy">Another charging control is active. Turn it off before choosing a speed.</string>
+    <string name="charging_normal_usb">Fast charging is unavailable on this connection or at the current battery temperature.</string>
+    <string name="charging_fast_only">Fast charging is available. The driver has not reported a Turbo-compatible connection.</string>
+    <string name="charging_ready">Turbo is available. Charging power varies with temperature and battery level.</string>
+    <string name="charging_recover">Select Standard to clear an incomplete charging mode.</string>
+    <string name="charging_failed">The phone could not confirm the selected mode.</string>
+
     <!-- Bypass charging -->
     <string name="bypass_charging">Bypass charging</string>
     <string name="bypass_summary">Pause battery charging while plugged in</string>
     <string name="bypass_intro_title">Play while plugged in</string>
     <string name="bypass_intro">Use power from your charger while battery charging is paused. Heavy use may still drain the battery.</string>
-    <string name="bypass_note">Experimental. Disconnect the charger or turn off bypass to resume charging.</string>
+    <string name="bypass_note">Experimental. Bypass temporarily pauses Fast or Turbo. Turn it off to resume your previous mode if the same charger still supports it.</string>
+    <string name="charging_choose_speed">Charging speed</string>
+    <string name="charging_selected">%1$s selected</string>
     <string name="bypass_running">Bypass is on</string>
-    <string name="charging_switching">Switching…</string>
-    <string name="bypass_tile_active">Charging paused</string>
-    <string name="bypass_tile_unplugged">Plug in to use</string>
     <string name="bypass_switch">Use bypass charging</string>
     <string name="bypass_active">Battery charging is paused</string>
     <string name="bypass_caution">Bypass charging is experimental. Use at your own risk.</string>
+    <string name="charging_switching">Switching…</string>
+    <string name="bypass_tile_active">Charging paused</string>
+    <string name="bypass_tile_unplugged">Plug in to use</string>
     <string name="bypass_experimental">Experimental</string>
     <string name="bypass_connect">Connect an active USB charger</string>
     <string name="bypass_unavailable">Charging status unavailable</string>
