@@ -18,10 +18,14 @@ on early-boot
 on property:sys.boot_completed=1 && property:ro.product.vendor.device=marble
     chown root system /sys/class/qcom-battery/smart_chg
     chmod 0660 /sys/class/qcom-battery/smart_chg
+    chown root system /sys/class/qcom-battery/sport_mode
+    chmod 0660 /sys/class/qcom-battery/sport_mode
 
 on property:sys.boot_completed=1 && property:ro.product.vendor.device=marblein
     chown root system /sys/class/qcom-battery/smart_chg
     chmod 0660 /sys/class/qcom-battery/smart_chg
+    chown root system /sys/class/qcom-battery/sport_mode
+    chmod 0660 /sys/class/qcom-battery/sport_mode
 
 on boot
     # Bypass charging
