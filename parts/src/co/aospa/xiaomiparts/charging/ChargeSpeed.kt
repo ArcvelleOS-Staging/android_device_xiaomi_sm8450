@@ -29,6 +29,15 @@ internal class ChargeSpeed(
         }
     }
 
+    data class Input(val kind: Int?, val maxWatts: Int?, val microvolts: Int?, val microamps: Int?) {
+        val watts: Double?
+            get() {
+                val uv = microvolts?.takeIf { it > 0 } ?: return null
+                val ua = microamps?.takeIf { it > 0 } ?: return null
+                return uv.toDouble() * ua / 1e12
+            }
+    }
+
     private fun state(): Snapshot {
         val mask = smart() ?: return Snapshot()
         if (mask != 0 && mask != 8) return Snapshot(reason = Reason.BUSY)
@@ -41,11 +50,13 @@ internal class ChargeSpeed(
             else -> return Snapshot(reason = Reason.BUSY)
         }
         if (!online()) return Snapshot(mode, Reason.UNPLUGGED)
-        // quick_charge_type also accounts for battery health and connector protection.
-        // SUPER is verified PPS at >= 50 W. FLASH/TURBE require a separate power report.
+        // The wired driver classifies verified PPS as TURBE below 50 W and SUPER
+        // at or above it. A second 50 W test would reject every stable TURBE.
+        // FLASH alone does not establish the adapter rating. Never infer capability
+        // from instantaneous USB power or Android's charging current limit.
         val reason = when (chargerType()) {
-            4 -> Reason.READY
-            2, 3 -> if ((powerMax() ?: 0) >= 50) Reason.READY else Reason.FAST_ONLY
+            3, 4 -> Reason.READY
+            2 -> if ((powerMax() ?: 0) >= 50) Reason.READY else Reason.FAST_ONLY
             1 -> Reason.FAST_ONLY
             else -> Reason.NORMAL_USB
         }

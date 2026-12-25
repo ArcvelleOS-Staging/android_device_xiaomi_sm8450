@@ -56,6 +56,8 @@ internal object BypassCharging {
     private val chargerType = File("/sys/class/qcom-battery/quick_charge_type")
     private val powerMax = File("/sys/class/qcom-battery/power_max")
     private val usb = File("/sys/class/power_supply/usb/online")
+    private val usbVoltage = File("/sys/class/power_supply/usb/voltage_now")
+    private val usbCurrent = File("/sys/class/power_supply/usb/current_now")
     private val suspended = File("/sys/class/qcom-battery/input_suspend")
     private val worker = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
@@ -161,6 +163,30 @@ internal object BypassCharging {
 
     fun setEnabled(enable: Boolean) = update(enable, false)
 
+    private fun readSpeed(target: ChargeSpeed.Mode?, supported: Boolean, owned: Boolean) =
+        if (supported && sport.canRead() && sport.canWrite()) {
+            speedControl.update(target, owned)
+        } else ChargeSpeed.Snapshot()
+
+    // UI-only poll. Do not run bypass recovery, rebroadcast status or issue writes.
+    fun sampleInput(callback: (ChargeSpeed.Input?) -> Unit) {
+        worker.execute {
+            val owned = app.getSharedPreferences("bypass", Context.MODE_PRIVATE).getBoolean("owned", false)
+            val snapshot = readSpeed(null, node.canRead() && node.canWrite(), owned)
+            val input = if (readInt(usb) == 1) {
+                ChargeSpeed.Input(
+                    readInt(chargerType), readInt(powerMax),
+                    usbVoltage.takeIf { it.canRead() }?.let(::readInt),
+                    usbCurrent.takeIf { it.canRead() }?.let(::readInt),
+                )
+            } else null
+            main.post {
+                if (!changingSpeed) speed = snapshot
+                callback(input)
+            }
+        }
+    }
+
     fun setSpeed(target: ChargeSpeed.Mode) {
         if (!::app.isInitialized || changingSpeed || !speed.allows(target)) return
         changingSpeed = true
@@ -188,9 +214,7 @@ internal object BypassCharging {
                 // Remember only that we need to resume on disconnect or process restart.
                 prefs.edit().putBoolean("owned", it).commit()
             }
-            val snapshot = if (supported && sport.canRead() && sport.canWrite()) {
-                speedControl.update(target, prefs.getBoolean("owned", false))
-            } else ChargeSpeed.Snapshot()
+            val snapshot = readSpeed(target, supported, prefs.getBoolean("owned", false))
             val finalState = if (target != null && supported) charge.state() else result
             main.post {
                 if (target != null) {

@@ -29,4 +29,9 @@
         android:enabled="false"
         android:title="@string/charging_turbo"
         android:summary="@string/charging_turbo_summary" />
+    <Preference
+        android:key="wired_input"
+        android:selectable="false"
+        android:title="@string/wired_diagnostics" />
+
 </PreferenceScreen>
