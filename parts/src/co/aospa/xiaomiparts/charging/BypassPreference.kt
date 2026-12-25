@@ -12,11 +12,14 @@ import com.android.settingslib.widget.MainSwitchPreference
 class BypassPreference(context: Context, attrs: AttributeSet) : MainSwitchPreference(context, attrs) {
     private val listener: (State) -> Unit = { state ->
         isVisible = BypassCharging.availableOnDevice
-        isEnabled = state == State.ON || state == State.OFF
+        isEnabled = !BypassCharging.changingSpeed && (state == State.ON || state == State.OFF)
         isChecked = state == State.ON
         setSummary(when (state) {
             State.UNPLUGGED -> R.string.bypass_connect
-            State.UNAVAILABLE -> R.string.bypass_unavailable
+            State.UNAVAILABLE -> when (BypassCharging.speed.mode) {
+                ChargeSpeed.Mode.FAST, ChargeSpeed.Mode.TURBO -> R.string.bypass_use_standard
+                else -> R.string.bypass_unavailable
+            }
             State.ON -> R.string.bypass_active
             State.OFF -> R.string.bypass_summary
         })

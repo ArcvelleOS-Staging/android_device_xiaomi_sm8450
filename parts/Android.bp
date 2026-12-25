@@ -25,6 +25,7 @@ android_app {
         "SettingsLibCollapsingToolbarBaseActivity",
         "SettingsLibFooterPreference",
         "SettingsLibMainSwitchPreference",
+        "SettingsLibSelectorWithWidgetPreference",
         "SettingsLibSettingsTheme",
         "vendor.xiaomi.hardware.fingerprintextension-V1.0-java",
         "vendor.xiaomi.hw.touchfeature-V1.0-java"
