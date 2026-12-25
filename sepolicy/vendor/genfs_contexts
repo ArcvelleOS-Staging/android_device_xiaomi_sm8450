@@ -2,10 +2,6 @@
 genfscon sysfs /class/qcom-battery                                                  u:object_r:vendor_sysfs_battery_supply:s0
 genfscon sysfs /class/qcom-battery/smart_chg                                        u:object_r:vendor_sysfs_battery_smart_chg:s0
 
-#Type-C Physical Path
-genfscon sysfs /devices/platform/soc/soc:qcom,pmic_glink/soc:qcom,pmic_glink:qcom,ucsi/typec u:object_r:sysfs_typec:s0
-genfscon sysfs /class/typec/port0                                                   u:object_r:sysfs_typec:s0
-
 # Headset connector
 genfscon sysfs /devices/platform/soc/soc:spf_core_platform/soc:spf_core_platform:lpass-cdc/wcd938x-codec/extcon u:object_r:sysfs_extcon:s0
 
