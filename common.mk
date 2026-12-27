@@ -8,8 +8,9 @@
 # A/B
 $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
 
+# Match the filesystem selected for dynamic partitions in BoardConfigCommon.mk.
 ifeq ($(TARGET_BUILD_VARIANT),user)
-POSTINSTALL_FS_TYPE := erofs
+POSTINSTALL_FS_TYPE := $(if $(filter true,$(TARGET_DISABLES_GMS)),ext4,erofs)
 else
 POSTINSTALL_FS_TYPE := ext4
 endif
