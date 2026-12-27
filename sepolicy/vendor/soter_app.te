@@ -1,0 +1,6 @@
+# Xiaomi's platform-signed Soter service proxies requests to the Qualcomm HAL.
+type vendor_soter_app, domain;
+app_domain(vendor_soter_app)
+
+allow vendor_soter_app app_api_service:service_manager find;
+hal_client_domain(vendor_soter_app, vendor_hal_soter)
