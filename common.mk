@@ -6,7 +6,7 @@
 #
 
 # A/B
-$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/compression.mk)
 
 # Match the filesystem selected for dynamic partitions in BoardConfigCommon.mk.
 ifeq ($(TARGET_BUILD_VARIANT),user)
