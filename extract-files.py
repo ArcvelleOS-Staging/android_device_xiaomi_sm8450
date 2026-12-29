@@ -79,6 +79,11 @@ blob_fixups: blob_fixups_user_type = {
         .sig_replace('00 21 80 52 cb 00 00 94', '00 24 80 52'),
     'vendor/etc/media_codecs_dolby_audio.xml': blob_fixup()
         .regex_replace(r'.*software-codec.*\n?', ''),
+    'vendor/lib64/hw/vulkan.adreno.so': blob_fixup()
+        .sig_replace(
+            '68 00 00 54 3f 0e 00 71 81 02 00 54 7f 01 0e 6b 40 02 00 54 00 f8 50 92 fe fc 70 d3 e1 fc 60 d3',
+            '68 00 00 54 3f 0e 00 71 81 02 00 54 7f 01 0e 6b 1f 20 03 d5 00 f8 50 92 fe fc 70 d3 e1 fc 60 d3',
+        ),
     'vendor/lib64/libcodec2_soft_ac4dec.so': blob_fixup()
         .replace_needed('libstagefright_foundation.so', 'libstagefright_foundation-v33.so')
         .sig_replace('fd 7b be a9 f4 4f 01 a9 fd 03 00 91 94 05 00 f0', '80 35 86 52 80 00 a0 72 c0 03 5f d6 1f 20 03 d5'),

@@ -284,7 +284,7 @@ vendor/lib64/egl/libGLESv2_adreno.so;SYMLINK=vendor/lib64/libGLESv2_adreno.so|e0
 vendor/lib64/egl/libVkLayer_ADRENO_qprofiler.so|0bd7849775ea253b0bba70a978fb1f7cf4798495
 vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.so|806b150f644fa26ef8106dd494f08dd6683bf25c
 vendor/lib64/egl/libq3dtools_esx.so|04bab2127f5e24f6a1582935a2d277fc820c8e03
-vendor/lib64/hw/vulkan.adreno.so|83ae766b143a90f29b33424a020867865e539eac
+vendor/lib64/hw/vulkan.adreno.so|83ae766b143a90f29b33424a020867865e539eac|d0a54789b11c3aa0cff5771471defacf1485cd92
 vendor/lib64/libCB.so|8a2a0ea6de7540371c9666a1078c3e7077ca258e
 vendor/lib64/libOpenCL.so|454b8aaada3a5c449ae90e2232eb761e743fda06
 vendor/lib64/libOpenCL_adreno.so|b490b02d75bdcb57165a3c0b6ec63554e71f84b2
